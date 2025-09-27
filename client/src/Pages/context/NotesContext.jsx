@@ -8,7 +8,6 @@ export const NotesProvider = ({ children }) => {
   const { token } = useContext(AuthContext);
   const [notes, setNotes] = useState([]);
 
-  // 📌 جلب النوتس
   useEffect(() => {
     if (token) {
       fetch("http://localhost:5000/notes", {
@@ -18,11 +17,11 @@ export const NotesProvider = ({ children }) => {
         .then((data) => setNotes(data.data || []))
         .catch(() => setNotes([]));
     } else {
-      setNotes([]); // لو عملت لوج آوت فضي الليست
+      setNotes([]);
     }
   }, [token]);
 
-  // 📌 إضافة نوت
+  // Add Note
   const addNote = async (note) => {
     try {
       const res = await fetch("http://localhost:5000/notes", {
@@ -36,14 +35,14 @@ export const NotesProvider = ({ children }) => {
       const data = await res.json();
       if (data.success) {
         setNotes((prev) => [...prev, data.data]);
-        Swal.fire({ icon: "success", title: "Note added" });
+        Swal.fire("Success", "Note added", "success");
       }
     } catch {
-      Swal.fire({ icon: "error", title: "Error adding note" });
+      Swal.fire("Error", "Error adding note", "error");
     }
   };
 
-  // 📌 تعديل نوت
+  // Update Note
   const updateNote = async (id, updates) => {
     try {
       const res = await fetch(`http://localhost:5000/notes/${id}`, {
@@ -59,14 +58,14 @@ export const NotesProvider = ({ children }) => {
         setNotes((prev) =>
           prev.map((note) => (note._id === id ? data.data : note))
         );
-        Swal.fire({ icon: "success", title: "Note updated" });
+        Swal.fire("Success", "Note updated", "success");
       }
     } catch {
-      Swal.fire({ icon: "error", title: "Error updating note" });
+      Swal.fire("Error", "Error updating note", "error");
     }
   };
 
-  // 📌 حذف نوت
+  // Delete Note
   const deleteNote = async (id) => {
     try {
       const res = await fetch(`http://localhost:5000/notes/${id}`, {
@@ -76,10 +75,10 @@ export const NotesProvider = ({ children }) => {
       const data = await res.json();
       if (data.success) {
         setNotes((prev) => prev.filter((n) => n._id !== id));
-        Swal.fire({ icon: "success", title: "Note deleted" });
+        Swal.fire("Deleted", "Note deleted", "success");
       }
     } catch {
-      Swal.fire({ icon: "error", title: "Error deleting note" });
+      Swal.fire("Error", "Error deleting note", "error");
     }
   };
 

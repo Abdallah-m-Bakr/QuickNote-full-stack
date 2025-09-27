@@ -73,6 +73,7 @@ export default function Home() {
         )}
       </div>
 
+      {/* Edit Note Modal */}
       {editingNote && (
         <div className="modal fade show" style={{ display: "block" }}>
           <div className="modal-dialog">

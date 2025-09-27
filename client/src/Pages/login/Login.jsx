@@ -1,52 +1,17 @@
 import React, { useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext.jsx";
-import Swal from "sweetalert2";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const { setUser, setToken } = useContext(AuthContext);
+  const { login } = useContext(AuthContext);
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    try {
-      const res = await fetch("http://localhost:5000/users/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
-
-      const data = await res.json();
-      if (data.success) {
-        setUser(data.data);
-        setToken(data.token);
-        Swal.fire({
-          icon: "success",
-          title: "Welcome back!",
-          text: `Hello, ${data.data.name}`,
-          confirmButtonColor: "#ff6b00",
-        }).then(() => {
-          navigate("/");
-        });
-      } else {
-        Swal.fire({
-          icon: "error",
-          title: "Login failed",
-          text: data.error,
-          confirmButtonColor: "#ff6b00",
-        });
-      }
-    } catch (err) {
-      console.error(err);
-      Swal.fire({
-        icon: "error",
-        title: "Something went wrong",
-        text: "Please try again later.",
-        confirmButtonColor: "#ff6b00",
-      });
-    }
+    const success = await login({ email, password });
+    if (success) navigate("/");
   };
 
   return (
@@ -85,7 +50,11 @@ function Login() {
           Login
         </button>
         <div className="text-center mt-3">
-          <Link to="/register" className="text-decoration-none" style={{ color: "#ff6b00" }}>
+          <Link
+            to="/register"
+            className="text-decoration-none"
+            style={{ color: "#ff6b00" }}
+          >
             Create Account
           </Link>
         </div>

@@ -6,12 +6,11 @@ import AddNoteModal from "../AddNoteModal/AddNoteModal.jsx";
 
 function Header() {
   const [showModal, setShowModal] = useState(false);
-  const { token, setToken, setUser } = useContext(AuthContext);
+  const { token, logout } = useContext(AuthContext);
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    setToken(null);
-    setUser(null);
+    logout();
     navigate("/login");
   };
 
@@ -35,35 +34,17 @@ function Header() {
             </button>
           )}
 
-          <button
-            className="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#collapsibleNavbar"
-          >
-            <span className="navbar-toggler-icon"></span>
-          </button>
-
-          <div
-            className="collapse navbar-collapse justify-content-end"
-            id="collapsibleNavbar"
-          >
+          <div className="collapse navbar-collapse justify-content-end">
             <ul className="navbar-nav">
               {!token ? (
                 <>
                   <li className="nav-item">
-                    <Link
-                      to="/login"
-                      className="nav-link d-flex align-items-center"
-                    >
+                    <Link to="/login" className="nav-link">
                       <i className="fas fa-sign-in-alt me-1"></i> Login
                     </Link>
                   </li>
                   <li className="nav-item">
-                    <Link
-                      to="/register"
-                      className="nav-link d-flex align-items-center"
-                    >
+                    <Link to="/register" className="nav-link">
                       <i className="fas fa-user-plus me-1"></i> Register
                     </Link>
                   </li>

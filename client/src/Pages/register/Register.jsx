@@ -1,51 +1,18 @@
 import React, { useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext.jsx";
-import Swal from "sweetalert2";
 
 function Register() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const { register } = useContext(AuthContext); 
   const navigate = useNavigate();
-  const { setUser } = useContext(AuthContext);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    try {
-      const res = await fetch("http://localhost:5000/users/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password }),
-      });
-
-      const data = await res.json();
-      if (data.success) {
-        Swal.fire({
-          icon: "success",
-          title: "Account created!",
-          text: "Please login to continue.",
-          confirmButtonColor: "#ff6b00",
-        }).then(() => {
-          navigate("/login");
-        });
-      } else {
-        Swal.fire({
-          icon: "error",
-          title: "Oops...",
-          text: data.error,
-          confirmButtonColor: "#ff6b00",
-        });
-      }
-    } catch (err) {
-      console.error(err);
-      Swal.fire({
-        icon: "error",
-        title: "Something went wrong",
-        text: "Please try again later.",
-        confirmButtonColor: "#ff6b00",
-      });
-    }
+    const success = await register({ name, email, password });
+    if (success) navigate("/login"); 
   };
 
   return (
@@ -94,7 +61,11 @@ function Register() {
           Create Account
         </button>
         <div className="text-center mt-3">
-          <Link to="/login" className="text-decoration-none" style={{ color: "#ff6b00" }}>
+          <Link
+            to="/login"
+            className="text-decoration-none"
+            style={{ color: "#ff6b00" }}
+          >
             Already have an account?
           </Link>
         </div>
