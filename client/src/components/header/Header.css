@@ -1,0 +1,32 @@
+
+.navbar {
+  background-color: #f8f9fa !important;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.navbar-brand span.quick {
+  color: #007bff;
+}
+
+.navbar-brand span.note {
+  color: #ff6b00;
+}
+
+.nav-link {
+  color: #003366 !important;
+  font-weight: 500;
+  margin-left: 10px;
+}
+
+.nav-link:hover {
+  color: #ff6b00 !important;
+}
+
+.navbar-toggler {
+  border: none;
+}
